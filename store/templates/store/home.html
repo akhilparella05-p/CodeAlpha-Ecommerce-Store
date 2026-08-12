@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>CodeAlpha E-Commerce Store</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        nav span {
+            color: white;
+            font-size: 15px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-form input {
+            width: 220px;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-form button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .search-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+            background: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .products-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .search-result {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .category-filter {
+            text-align: center;
+            margin: 25px 0 35px;
+        }
+
+        .category-filter form {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-filter label {
+            font-weight: bold;
+        }
+
+        .category-filter select {
+            padding: 10px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .category-filter button {
+            padding: 10px 18px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .category-filter button:hover {
+            background: #374151;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 200px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .product-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .details-btn {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            padding: 12px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .details-btn:hover {
+            background: #374151;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            grid-column: 1 / -1;
+            color: #666;
+        }
+
+        footer {
+            margin-top: 60px;
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 1000px) {
+
+            header {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+            }
+
+            .search-form {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-form input {
+                width: 70%;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .category-filter form {
+                flex-direction: column;
+            }
+
+            .category-filter select {
+                width: 220px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="/" class="logo">
+        🛒 CodeAlpha Store
+    </a>
+
+    <form action="/" method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search products..."
+            value="{{ query }}"
+        >
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+    </form>
+
+    <nav>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="#products">
+            Products
+        </a>
+
+        <a href="/cart/">
+            Cart 🛍️
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="/my-orders/">
+                My Orders
+            </a>
+
+            <span>
+                Welcome, {{ user.username }}
+            </span>
+
+            <form
+                action="/logout/"
+                method="POST"
+                style="display:inline;"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="logout-btn"
+                >
+                    Logout
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <a href="/login/">
+                Login
+            </a>
+
+            <a href="/register/">
+                Register
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        Welcome to CodeAlpha E-Commerce Store
+    </h1>
+
+    <p>
+        Discover amazing products at great prices.
+    </p>
+
+</section>
+
+<section class="products-section" id="products">
+
+    <h2>
+        Featured Products
+    </h2>
+
+    {% if query %}
+
+        <p class="search-result">
+
+            Search results for:
+            <strong>"{{ query }}"</strong>
+
+        </p>
+
+    {% endif %}
+
+    <div class="category-filter">
+
+        <form action="/" method="GET">
+
+            {% if query %}
+
+                <input
+                    type="hidden"
+                    name="q"
+                    value="{{ query }}"
+                >
+
+            {% endif %}
+
+            <label for="category">
+                Category:
+            </label>
+
+            <select
+                name="category"
+                id="category"
+            >
+
+                <option value="">
+                    All Categories
+                </option>
+
+                {% for cat in categories %}
+
+                    <option
+                        value="{{ cat }}"
+                        {% if category == cat %}selected{% endif %}
+                    >
+                        {{ cat }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Filter
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image %}
+
+                        <img
+                            src="{{ product.image }}"
+                            alt="{{ product.name }}"
+                        >
+
+                    {% else %}
+
+                        🛍️
+
+                    {% endif %}
+
+                </div>
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+                <p class="category">
+                    {{ product.category }}
+                </p>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+                <p class="stock">
+                    Stock: {{ product.stock }}
+                </p>
+
+                {% if product.stock > 0 %}
+
+                    <button
+                        class="cart-btn"
+                        onclick="addToCart(
+                            '{{ product.name|escapejs }}',
+                            '{{ product.price }}'
+                        )"
+                    >
+                        Add to Cart
+                    </button>
+
+                {% else %}
+
+                    <button
+                        class="cart-btn"
+                        disabled
+                        style="background:#9ca3af; cursor:not-allowed;"
+                    >
+                        Out of Stock
+                    </button>
+
+                {% endif %}
+
+                <a
+                    href="/product/{{ product.id }}/"
+                    class="details-btn"
+                >
+                    View Details
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+
+                <h3>
+                    No products found 😔
+                </h3>
+
+                <p>
+                    Try searching for another product or category.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 CodeAlpha E-Commerce Store
+    </p>
+
+</footer>
+
+<script>
+
+    let cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
+
+    function addToCart(name, price) {
+
+        let existingProduct =
+            cart.find(function(item) {
+                return item.name === name;
+            });
+
+        if (existingProduct) {
+
+            existingProduct.quantity =
+                (existingProduct.quantity || 1) + 1;
+
+        } else {
+
+            cart.push({
+
+                name: name,
+                price: parseFloat(price),
+                quantity: 1
+
+            });
+
+        }
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+        alert(
+            name + " added to cart!"
+        );
+
+    }
+
+</script>
+
+</body>
+</html>

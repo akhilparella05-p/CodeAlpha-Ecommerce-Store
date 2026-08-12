@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>{{ product.name }} - CodeAlpha Store</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            padding: 20px 7%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .product-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            gap: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            width: 400px;
+            height: 400px;
+            background: #f3f4f6;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .placeholder {
+            font-size: 100px;
+        }
+
+        .details {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .details h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .stock {
+            color: green;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .cart-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .back-btn:hover {
+            background: #374151;
+        }
+
+        @media (max-width: 800px) {
+
+            .product-container {
+                flex-direction: column;
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .product-image {
+                width: 100%;
+                height: 350px;
+            }
+
+            .details {
+                padding-top: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="/">
+        🛒 CodeAlpha Store
+    </a>
+
+</header>
+
+
+<div class="product-container">
+
+    <div class="product-image">
+
+        {% if product.image %}
+
+            <img
+                src="{{ product.image }}"
+                alt="{{ product.name }}">
+
+        {% else %}
+
+            <div class="placeholder">
+                🛍️
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="details">
+
+        <h1>
+            {{ product.name }}
+        </h1>
+
+        <p class="description">
+            {{ product.description }}
+        </p>
+
+        <p class="price">
+            ₹{{ product.price }}
+        </p>
+
+        <p class="stock">
+            Available Stock: {{ product.stock }}
+        </p>
+
+        <button
+            class="cart-btn"
+            onclick="addToCart('{{ product.name|escapejs }}', '{{ product.price }}')">
+
+            Add to Cart
+
+        </button>
+
+        <a href="/" class="back-btn">
+            ← Back to Store
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function addToCart(name, price) {
+
+        let existingProduct = cart.find(function(item) {
+            return item.name === name;
+        });
+
+        if (existingProduct) {
+
+            existingProduct.quantity =
+                (existingProduct.quantity || 1) + 1;
+
+        } else {
+
+            cart.push({
+                name: name,
+                price: parseFloat(price),
+                quantity: 1
+            });
+
+        }
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+        alert(name + " added to cart!");
+
+    }
+
+</script>
+
+
+</body>
+</html>

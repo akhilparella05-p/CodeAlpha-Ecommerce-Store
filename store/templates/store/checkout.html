@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Checkout - CodeAlpha Store</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #111827;
+        }
+
+        header {
+            background: #111827;
+            padding: 20px 7%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .checkout-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .item-name {
+            font-weight: bold;
+        }
+
+        .item-quantity {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-weight: bold;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            text-align: center;
+            color: #666;
+            padding: 30px;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a href="/">
+        🛒 CodeAlpha Store
+    </a>
+
+</header>
+
+
+<div class="checkout-container">
+
+    <h1>
+        Checkout
+    </h1>
+
+
+    <div id="order-items"></div>
+
+
+    <div class="total">
+
+        <span>
+            Total
+        </span>
+
+        <span id="total-price">
+            ₹0
+        </span>
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="{% url 'checkout' %}"
+        onsubmit="return prepareOrder()">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="cart_data"
+            id="cart-data"
+        >
+
+        <button
+            type="submit"
+            class="checkout-btn">
+
+            Place Order
+
+        </button>
+
+    </form>
+
+
+    <a href="/cart/" class="back-btn">
+        ← Back to Cart
+    </a>
+
+</div>
+
+
+<script>
+
+    let cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
+
+
+    let orderItems =
+        document.getElementById("order-items");
+
+
+    let totalPrice =
+        document.getElementById("total-price");
+
+
+    let total = 0;
+
+
+    if (cart.length === 0) {
+
+        orderItems.innerHTML = `
+            <div class="empty">
+
+                <h3>
+                    Your cart is empty 😔
+                </h3>
+
+                <p>
+                    Please add products before checkout.
+                </p>
+
+            </div>
+        `;
+
+    } else {
+
+        cart.forEach(function(item) {
+
+            let quantity =
+                item.quantity || 1;
+
+            let price =
+                parseFloat(item.price);
+
+            let itemTotal =
+                price * quantity;
+
+            total += itemTotal;
+
+
+            orderItems.innerHTML += `
+
+                <div class="order-item">
+
+                    <div>
+
+                        <div class="item-name">
+                            ${item.name}
+                        </div>
+
+                        <div class="item-quantity">
+                            Quantity: ${quantity}
+                        </div>
+
+                    </div>
+
+                    <div class="item-price">
+                        ₹${itemTotal.toFixed(2)}
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    totalPrice.textContent =
+        "₹" + total.toFixed(2);
+
+
+    function prepareOrder() {
+
+        if (cart.length === 0) {
+
+            alert("Your cart is empty!");
+
+            return false;
+        }
+
+
+        document.getElementById("cart-data").value =
+            JSON.stringify(cart);
+
+
+        return true;
+
+    }
+
+</script>
+
+</body>
+</html>
